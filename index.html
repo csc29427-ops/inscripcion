@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sistema de Inscripciones Escolares</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+<style>
+
+
+*{
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+
+body{
+
+    margin:0;
+    background:#f2f7f5;
+    color:#333;
+
+}
+
+
+
+/* ENCABEZADO */
+
+header{
+
+    background:linear-gradient(135deg,#0b4f6c,#2a9d8f);
+    color:white;
+    padding:30px;
+    text-align:center;
+
+}
+
+
+header h1{
+
+    margin:0;
+    font-size:35px;
+
+}
+
+
+header p{
+
+    margin-top:10px;
+
+}
+
+
+
+/* CONTENEDOR */
+
+.container{
+
+    width:90%;
+    max-width:1000px;
+    margin:40px auto;
+
+}
+
+
+
+/* INDICADOR DE PASOS */
+
+
+.steps{
+
+    display:flex;
+    justify-content:center;
+    margin-bottom:30px;
+
+}
+
+
+.step{
+
+    width:150px;
+    text-align:center;
+    color:#999;
+    font-weight:600;
+
+}
+
+
+.step span{
+
+    display:block;
+    width:45px;
+    height:45px;
+    margin:auto;
+    background:#ddd;
+    border-radius:50%;
+    line-height:45px;
+    color:white;
+
+}
+
+
+
+.step.active{
+
+    color:#0b4f6c;
+
+}
+
+
+.step.active span{
+
+    background:#2a9d8f;
+
+}
+
+
+
+/* TARJETA */
+
+
+.card{
+
+    background:white;
+    padding:35px;
+    border-radius:20px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+
+}
+
+
+
+/* TITULOS */
+
+
+h2{
+
+    color:#0b4f6c;
+    border-left:6px solid #e9c46a;
+    padding-left:12px;
+
+}
+
+
+
+h3{
+
+    color:#2a9d8f;
+
+}
+
+
+
+
+/* FORMULARIOS */
+
+
+.form-grid{
+
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+
+}
+
+
+
+.input-group{
+
+    display:flex;
+    flex-direction:column;
+
+}
+
+
+
+label{
+
+    font-weight:600;
+    margin-bottom:5px;
+
+}
+
+
+
+input,select{
+
+    padding:12px;
+
+    border-radius:10px;
+
+    border:1px solid #ccc;
+
+    outline:none;
+
+}
+
+
+
+input:focus,
+select:focus{
+
+    border:2px solid #2a9d8f;
+
+}
+
+
+
+
+/* BOTONES */
+
+
+.buttons{
+
+    margin-top:30px;
+    display:flex;
+    gap:20px;
+
+}
+
+
+button{
+
+    flex:1;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:600;
+
+}
+
+
+
+.next{
+
+    background:#2a9d8f;
+    color:white;
+
+}
+
+
+.back{
+
+    background:#ddd;
+
+}
+
+
+
+.save{
+
+    background:#0b4f6c;
+    color:white;
+
+}
+
+
+
+/* OCULTAR */
+
+
+.section{
+
+    display:none;
+
+}
+
+
+.section.active{
+
+    display:block;
+
+}
+
+
+
+/* RESULTADO */
+
+
+.resultado{
+
+    display:none;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 20px #ccc;
+
+}
+
+
+
+.resultado h2{
+
+    color:#2a9d8f;
+
+}
+
+
+
+.dato{
+
+    background:#f1f8f6;
+
+    padding:15px;
+
+    margin:10px 0;
+
+    border-radius:10px;
+
+}
+
+
+
+/* RESPONSIVE */
+
+
+@media(max-width:700px){
+
+.form-grid{
+
+grid-template-columns:1fr;
+
+}
+
+
+.steps{
+
+flex-direction:column;
+
+align-items:center;
+
+}
+
+
+}
+
+</style>
+
+<link rel="manifest" href="./manifest.json">
+
+<meta name="theme-color" content="#0b4f6c">
+
+<link rel="apple-touch-icon" href="img/icon-192.png">
+
+</head>
+<script>
+
+    if("serviceWorker" in navigator){
+    
+    window.addEventListener("load",()=>{
+    
+    
+    navigator.serviceWorker
+    .register("./service-worker.js")
+    
+    .then(()=>{
+    
+    console.log("PWA instalada correctamente");
+    
+    })
+    
+    
+    .catch(error=>{
+    
+    console.log("Error al instalar PWA",error);
+    
+    });
+    
+    
+    });
+    
+    
+    }
+    
+    
+    </script>
+
+
+<body>
+
+
+
+<header>
+
+<h1>🏫 Sistema de Inscripciones Escolares</h1>
+
+<p>Registro oficial de alumnos y tutores</p>
+
+</header>
+
+
+
+<div class="container">
+
+
+
+<div class="steps">
+
+
+<div class="step active" id="s1">
+
+<span>1</span>
+
+Tutor
+
+</div>
+
+
+
+<div class="step" id="s2">
+
+<span>2</span>
+
+Alumno
+
+</div>
+
+
+
+<div class="step" id="s3">
+
+<span>3</span>
+
+Escuela
+
+</div>
+
+
+</div>
+
+
+
+
+
+<form id="formulario">
+
+
+
+<!-- SECCION TUTOR -->
+
+
+<div class="card section active" id="tutor">
+
+
+<h2>Datos del Tutor</h2>
+
+
+<div class="form-grid">
+
+
+<div class="input-group">
+
+<label>Nombre completo</label>
+
+<input id="tNombre" required>
+
+</div>
+
+
+
+<div class="input-group">
+
+<label>Ocupación</label>
+
+<input id="ocupacion" required>
+
+</div>
+
+
+
+<div class="input-group">
+
+<label>Número telefónico</label>
+
+<input id="telefono" required>
+
+</div>
+
+
+
+<div class="input-group">
+
+<label>CURP</label>
+
+<input id="curp" required>
+
+</div>
+
+
+
+<div class="input-group">
+
+<label>Dirección</label>
+
+<input id="direccion" required>
+
+</div>
+
+
+
+<div class="input-group">
+
+<label>Número de emergencia</label>
+
+<input id="emergencia" required>
+
+</div>
+
+
+</div>
+
+
+<div class="buttons">
+
+
+<button type="button" class="next" onclick="siguiente(1)">
+Continuar
+</button>
+
+
+</div>
+
+
+</div>
+
+<!-- SECCION ALUMNO -->
+
+<div class="card section" id="alumno">
+
+
+    <h2>Datos del Alumno</h2>
+    
+    
+    <div class="form-grid">
+    
+    
+    <div class="input-group">
+    
+    <label>Nombre completo</label>
+    
+    <input id="aNombre" required>
+    
+    </div>
+    
+    
+    
+    <div class="input-group">
+    
+    <label>Celular</label>
+    
+    <input id="aCelular" required>
+    
+    </div>
+    
+    
+    
+    <div class="input-group">
+    
+    <label>Correo electrónico</label>
+    
+    <input id="aCorreo" type="email" required>
+    
+    </div>
+    
+    
+    
+    <div class="input-group">
+    
+    <label>Edad</label>
+    
+    <input id="edad" type="number" required>
+    
+    </div>
+    
+    
+    
+    <div class="input-group">
+    
+    <label>Certificado</label>
+    
+    <select id="certificado">
+    
+    <option>Seleccione</option>    
+    <option>Secundaria</option>
+    
+    </select>
+    
+    </div>
+    
+    
+    
+    <div class="input-group">
+    
+    <label>Grado escolar</label>
+    
+    <select id="grado">
+    
+    <option>Seleccione grado</option>
+    
+    <option>1°</option>
+    
+    <option>2°</option>
+    
+    <option>3°</option>    
+    </select>
+    
+    </div>
+    
+    
+    
+    <div class="input-group">
+    
+    <label>Asignación de grupo</label>
+    
+    <select id="grupo">
+    
+    <option>Seleccione grupo</option>
+    
+    <option>A</option>
+    
+    <option>B</option>
+    
+    <option>C</option>
+    
+    </select>
+    
+    </div>
+    
+    
+    
+    </div>
+    
+    
+    
+    <div class="buttons">
+    
+    
+    <button type="button" class="back" onclick="anterior(2)">
+    Regresar
+    </button>
+    
+    
+    <button type="button" class="next" onclick="siguiente(2)">
+    Continuar
+    </button>
+    
+    
+    </div>
+    
+    
+    </div>
+    <!-- SECCION ESCUELA -->
+    <div class="card section" id="escuela">    
+    <h2>Datos de la Escuela</h2>
+    <div class="form-grid">
+    <div class="input-group">
+    
+    <label>Nombre de la escuela</label>
+    
+    <input id="escuelaNombre" value="Bachillerato Gral. No repruebes Amen">
+    
+    </div>
+    <div class="input-group">
+    
+    <label>Nivel educativo</label>
+    
+    <input id="nivel" value="Educación Media Superior">
+    
+    </div>
+    
+    
+    
+    <div class="input-group">
+    
+    <label>Clave de Centro de Trabajo</label>
+    
+    <input id="cct" value="20D3SM4DR3X100PR3">
+    
+    </div>
+    
+    
+    
+    <div class="input-group">
+    
+    <label>Turno</label>
+    
+    <select id="turno">
+    <option> Sobreviviendo al Matutino (Cuando se pueda 🤪)</option>
+    <option> Vespertino (Expertos en llegar 5 minutos tarde 😂)</option>
+    </select>
+    
+    </div>
+    <div class="input-group">
+    
+    <label>Dirección</label>
+    
+    <input id="direccionEscuela" value="Calle Tarea pendiente #404">
+    
+    </div>
+    <div class="input-group">
+    
+    <label>Director</label>
+    
+    <input id="director" value="Mtro. Juan Paselos todos Perez">
+    
+    </div>
+    </div>
+    <div class="buttons">
+    <button type="button" class="back" onclick="anterior(3)">
+    Regresar
+    </button>
+    
+    
+    <button type="button" class="save" onclick="guardar()">
+    Guardar inscripción
+    </button>
+    </div>
+    </div>
+    </form>
+    
+    <!-- RESULTADO FINAL -->
+    
+    
+    <div class="resultado" id="resultado">
+    
+    
+    <h2>
+    ✅ Inscripción realizada correctamente
+    </h2>
+    
+    
+    <p>
+    Los datos fueron registrados exitosamente.
+    </p>
+    
+    
+    
+    <h3>Información del Tutor</h3>
+    
+    
+    <div class="dato">
+    
+    <strong>Nombre:</strong>
+    
+    <span id="rTutor"></span>
+    
+    </div>
+    
+    
+    <div class="dato">
+    
+    <strong>Teléfono:</strong>
+    
+    <span id="rTelefono"></span>
+    
+    </div>
+    
+    
+    <div class="dato">
+    
+    <strong>CURP:</strong>
+    
+    <span id="rCurp"></span>
+    
+    </div>
+    <h3>Información del Alumno</h3>
+    
+    
+    <div class="dato">
+    
+    <strong>Nombre:</strong>
+    
+    <span id="rAlumno"></span>
+    
+    </div>
+    
+    
+    <div class="dato">
+    
+    <strong>Correo:</strong>
+    
+    <span id="rCorreo"></span>
+    
+    </div>
+    
+    
+    
+    <div class="dato">
+    
+    <strong>Grado y grupo:</strong>
+    
+    <span id="rGrado"></span>
+    
+    </div>
+    <h3>Información Escolar</h3>
+    <div class="dato">
+    <strong>Escuela:</strong>
+    <span id="rEscuela"></span>
+    </div>
+    <div class="dato">
+    <strong>Director:</strong>
+    <span id="rDirector"></span>
+    </div>
+    </div>
+    </div>
+    <script>
+    let paso=1;
+    function siguiente(actual){
+    document.getElementById(
+    ["","tutor","alumno","escuela"][actual]
+    ).classList.remove("active");
+    document.getElementById(
+    ["","tutor","alumno","escuela"][actual+1]
+    ).classList.add("active");
+    document.getElementById("s"+actual)
+    .classList.remove("active");
+    document.getElementById("s"+(actual+1))
+    .classList.add("active");
+    }
+    function anterior(actual){
+    document.getElementById(
+    ["","tutor","alumno","escuela"][actual]
+    ).classList.remove("active");
+    document.getElementById(
+    ["","tutor","alumno","escuela"][actual-1]
+    ).classList.add("active");
+    document.getElementById("s"+actual)
+    .classList.remove("active");
+    document.getElementById("s"+(actual-1))
+    .classList.add("active");
+    } 
+    function guardar(){
+    document.getElementById("formulario").style.display="none";
+    document.querySelector(".steps").style.display="none";
+    document.getElementById("resultado")
+    .style.display="block";
+    document.getElementById("rTutor").innerHTML =
+    document.getElementById("tNombre").value;
+    document.getElementById("rTelefono").innerHTML =
+    document.getElementById("telefono").value;
+    document.getElementById("rCurp").innerHTML =
+    document.getElementById("curp").value;
+    document.getElementById("rAlumno").innerHTML =
+    document.getElementById("aNombre").value;
+    document.getElementById("rCorreo").innerHTML =
+    document.getElementById("aCorreo").value;  
+    document.getElementById("rGrado").innerHTML =
+    document.getElementById("grado").value
+    +
+    " Grupo "
+    +
+    document.getElementById("grupo").value;
+    document.getElementById("rEscuela").innerHTML =
+    document.getElementById("escuelaNombre").value;
+    document.getElementById("rDirector").innerHTML =
+    document.getElementById("director").value;
+    alert("✅ La inscripción fue guardada correctamente");
+    }
+    </script>
+    </body>
+    </html>
